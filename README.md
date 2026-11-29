@@ -255,3 +255,37 @@ El formulario valida correctamente el título y permite preparar un borrador de 
 La fecha seleccionada se muestra en el formulario, pero todavía no se incorpora al objeto TaskDraft.
 
 En esta sesión no se envían datos a la API ni se crean tareas remotas.
+
+10: Funcionalidades implementadas
+
+POST: permite crear una tarea desde el formulario y agregarla a la lista después de recibir una respuesta exitosa.
+
+PATCH: permite modificar el título de una tarea desde su pantalla de detalle.
+
+DELETE: permite eliminar una tarea después de confirmar la acción mediante un diálogo.
+
+SnackBar: muestra mensajes de éxito o error según el resultado de las operaciones.
+
+JSON: se utilizan mapas para enviar los datos que espera la API.
+
+Pruebas realizadas
+
+Creación: se ingresó una nueva tarea mediante el formulario. Después de guardar, apareció el mensaje "Tarea creada" y la tarea se mostró en la lista.
+
+Actualización: se modificó el título de una tarea existente. La aplicación mostró el mensaje "Tarea actualizada" y reflejó el nuevo título.
+
+Eliminación: se seleccionó una tarea y se confirmó su eliminación. La aplicación regresó a la lista y la tarea dejó de mostrarse.
+
+Cancelación: se comprobó que cancelar el diálogo de eliminación conserva la tarea sin modificaciones.
+
+Persistencia simulada
+
+JSONPlaceholder es una API de práctica que simula las operaciones POST, PATCH y DELETE.
+
+Aunque responde como si los cambios se hubieran guardado, estos no persisten en el servidor. TaskFlow conserva temporalmente los cambios en memoria, pero al realizar una nueva consulta GET se recuperan los datos originales.
+
+Resultado
+
+TaskFlow permite crear, editar y eliminar tareas mediante operaciones HTTP simuladas, actualizando su interfaz después de las respuestas exitosas.
+
+Las operaciones de lectura y escritura se encuentran separadas mediante las capas Service, Repository y ViewModel.
