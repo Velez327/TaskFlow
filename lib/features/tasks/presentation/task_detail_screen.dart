@@ -10,36 +10,10 @@ class TaskDetailScreen extends StatelessWidget {
   final int? taskId;
 
   Future<void> _editTask(BuildContext context, dynamic task) async {
-    final controller = TextEditingController(text: task.title);
-
     final newTitle = await showDialog<String>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Editar tarea'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: const InputDecoration(labelText: 'Nuevo título'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancelar'),
-          ),
-          FilledButton(
-            onPressed: () {
-              final title = controller.text.trim();
-              if (title.length >= 3) {
-                Navigator.pop(dialogContext, title);
-              }
-            },
-            child: const Text('Guardar'),
-          ),
-        ],
-      ),
+      builder: (dialogContext) => _EditTaskDialog(initialTitle: task.title),
     );
-
-    controller.dispose();
 
     if (newTitle == null || !context.mounted) return;
 
@@ -99,8 +73,8 @@ class TaskDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final task = context.watch<TasksViewModel>().findTask(taskId);
-
+    final viewModel = context.watch<TasksViewModel>();
+    final task = viewModel.findTask(taskId);
     return Scaffold(
       appBar: AppBar(title: const Text('Detalle de tarea')),
       body: task == null
@@ -136,20 +110,87 @@ class TaskDetailScreen extends StatelessWidget {
                 const SizedBox(height: 12),
 
                 ElevatedButton.icon(
-                  onPressed: () => _editTask(context, task),
-                  icon: const Icon(Icons.edit),
-                  label: const Text('Editar tarea'),
+                  onPressed: viewModel.isSaving
+                      ? null
+                      : () => _editTask(context, task),
+                  icon: viewModel.isSaving
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.edit),
+                  label: Text(
+                    viewModel.isSaving ? 'Guardando...' : 'Editar tarea',
+                  ),
                 ),
 
                 const SizedBox(height: 12),
 
                 OutlinedButton.icon(
-                  onPressed: () => _deleteTask(context, task),
+                  onPressed: viewModel.isSaving
+                      ? null
+                      : () => _deleteTask(context, task),
                   icon: const Icon(Icons.delete),
-                  label: const Text('Eliminar tarea'),
+                  label: Text(
+                    viewModel.isSaving ? 'Procesando...' : 'Eliminar tarea',
+                  ),
                 ),
               ],
             ),
+    );
+  }
+}
+
+class _EditTaskDialog extends StatefulWidget {
+  const _EditTaskDialog({required this.initialTitle});
+
+  final String initialTitle;
+
+  @override
+  State<_EditTaskDialog> createState() => _EditTaskDialogState();
+}
+
+class _EditTaskDialogState extends State<_EditTaskDialog> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: widget.initialTitle);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Editar tarea'),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        decoration: const InputDecoration(labelText: 'Nuevo título'),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancelar'),
+        ),
+        FilledButton(
+          onPressed: () {
+            final title = _controller.text.trim();
+
+            if (title.length >= 3) {
+              Navigator.pop(context, title);
+            }
+          },
+          child: const Text('Guardar'),
+        ),
+      ],
     );
   }
 }

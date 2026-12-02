@@ -26,31 +26,42 @@ class TaskListScreen extends StatelessWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () async {
-          final draft = await context.push<TaskDraft>('/new');
-          if (!context.mounted || draft == null) return;
+        onPressed: viewModel.isSaving
+            ? null
+            : () async {
+                final draft = await context.push<TaskDraft>('/new');
+                if (!context.mounted || draft == null) return;
 
-          try {
-            await context.read<TasksViewModel>().createTask(
-              draft.title,
-              draft.description,
-              draft.priority,
-            );
+                try {
+                  await context.read<TasksViewModel>().createTask(
+                    draft.title,
+                    draft.description,
+                    draft.priority,
+                  );
 
-            if (context.mounted) {
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(const SnackBar(content: Text('Tarea creada')));
-            }
-          } catch (_) {
-            if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('No se pudo crear la tarea')),
-              );
-            }
-          }
-        },
-        icon: const Icon(Icons.add),
-        label: const Text('Nueva tarea'),
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Tarea creada')),
+                    );
+                  }
+                } catch (_) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('No se pudo crear la tarea'),
+                      ),
+                    );
+                  }
+                }
+              },
+        icon: viewModel.isSaving
+            ? const SizedBox(
+                width: 20,
+                height: 20,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : const Icon(Icons.add),
+        label: Text(viewModel.isSaving ? 'Guardando...' : 'Nueva tarea'),
       ),
       body: _buildBody(context, viewModel),
     );

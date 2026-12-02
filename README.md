@@ -220,7 +220,7 @@ Evidencias
 
 Se realizaron las pruebas correspondientes a los estados de éxito, vacío, error, reintento y carga.
 
-09: Funcionalidades implementadas
+## Codelab 09: Funcionalidades implementadas
 
 Formulario con campos de título y descripción.
 
@@ -256,7 +256,7 @@ La fecha seleccionada se muestra en el formulario, pero todavía no se incorpora
 
 En esta sesión no se envían datos a la API ni se crean tareas remotas.
 
-10: Funcionalidades implementadas
+## Codelab 10: Funcionalidades implementadas
 
 POST: permite crear una tarea desde el formulario y agregarla a la lista después de recibir una respuesta exitosa.
 
@@ -289,3 +289,38 @@ Resultado
 TaskFlow permite crear, editar y eliminar tareas mediante operaciones HTTP simuladas, actualizando su interfaz después de las respuestas exitosas.
 
 Las operaciones de lectura y escritura se encuentran separadas mediante las capas Service, Repository y ViewModel.
+
+## Codelab 11
+Funcionalidades implementadas
+
+Creación de la excepción personalizada TaskFailure para mostrar mensajes comprensibles.
+
+Manejo de errores mediante DioException en el repositorio remoto.
+
+Identificación de errores de conexión, timeout, respuestas HTTP y formatos inesperados.
+
+Recuperación de la lista mediante el botón Reintentar.
+
+Incorporación de isSaving para controlar operaciones de creación, actualización y eliminación.
+
+Deshabilitación de botones durante las operaciones HTTP.
+
+Corrección del ciclo de vida de TextEditingController en el diálogo de edición.
+
+Pruebas realizadas
+
+Error de conexión: se desactivó internet y se intentó actualizar la lista. TaskFlow mostró un mensaje para revisar la conexión.
+
+Error HTTP 404: se cambió temporalmente la ruta /todos por /ruta-inexistente. La aplicación identificó la respuesta HTTP 404 y mostró el mensaje correspondiente.
+
+Recuperación: se restauró la conexión y la ruta original. Al pulsar Reintentar, las tareas volvieron a mostrarse.
+
+Operaciones CRUD: se comprobó que las tareas pueden crearse, editarse y eliminarse después de implementar el manejo de errores.
+
+Resultado
+
+TaskFlow diferencia errores de conexión y respuestas HTTP, presenta mensajes comprensibles y permite recuperar la lista sin reiniciar la aplicación.
+
+Además, utiliza isSaving para controlar las operaciones de escritura y evitar acciones repetidas mientras se procesa una solicitud.
+
+Las operaciones POST, PATCH y DELETE continúan siendo simuladas por JSONPlaceholder, por lo que sus cambios no persisten en el servidor.
