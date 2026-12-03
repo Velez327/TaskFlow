@@ -71,7 +71,8 @@ class TasksViewModel extends ChangeNotifier {
     String description,
     String priority,
   ) async {
-      if (isSaving) return;if (isSaving) {
+    if (isSaving) return;
+    if (isSaving) {
       throw StateError('Ya hay una operación en curso.');
     }
 
@@ -95,8 +96,8 @@ class TasksViewModel extends ChangeNotifier {
 
   Future<void> updateTask(Task task) async {
     if (isSaving) {
-  throw StateError('Ya hay una operación en curso.');
-}
+      throw StateError('Ya hay una operación en curso.');
+    }
 
     isSaving = true;
     notifyListeners();
@@ -118,8 +119,8 @@ class TasksViewModel extends ChangeNotifier {
 
   Future<void> deleteTask(int id) async {
     if (isSaving) {
-  throw StateError('Ya hay una operación en curso.');
-}
+      throw StateError('Ya hay una operación en curso.');
+    }
 
     isSaving = true;
     notifyListeners();

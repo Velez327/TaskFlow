@@ -324,3 +324,35 @@ TaskFlow diferencia errores de conexión y respuestas HTTP, presenta mensajes co
 Además, utiliza isSaving para controlar las operaciones de escritura y evitar acciones repetidas mientras se procesa una solicitud.
 
 Las operaciones POST, PATCH y DELETE continúan siendo simuladas por JSONPlaceholder, por lo que sus cambios no persisten en el servidor.
+
+## Codelab 12
+
+Pruebas implementadas
+
+Modelo Task: comprueba la conversión de datos JSON mediante Task.fromJson, incluyendo valores predeterminados para campos ausentes.
+
+ViewModel: verifica el estado vacío y el manejo de errores simulados.
+
+Formulario: comprueba que un título vacío muestre un mensaje de validación.
+
+Interfaz: verifica el comportamiento de la lista y la actualización del estado de una tarea.
+
+Fake Repository
+
+Se implementó FakeTaskRepository para simular operaciones con tareas almacenadas en memoria.
+
+Esto permite realizar pruebas controladas sin utilizar Dio ni consultar JSONPlaceholder.
+
+Resultados
+
+Se ejecutó el comando:
+
+flutter test
+
+Resultado: 5 pruebas aprobadas, sin errores.
+
+También se repitió la ejecución sin conexión a internet y las cinco pruebas finalizaron correctamente.
+
+Conclusión
+
+Las pruebas automatizadas permiten comprobar funcionalidades esenciales de TaskFlow de manera repetible, detectando posibles errores sin depender de servicios externos.
