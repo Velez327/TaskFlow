@@ -356,3 +356,40 @@ También se repitió la ejecución sin conexión a internet y las cinco pruebas 
 Conclusión
 
 Las pruebas automatizadas permiten comprobar funcionalidades esenciales de TaskFlow de manera repetible, detectando posibles errores sin depender de servicios externos.
+
+## Codelab 13
+Funcionalidades implementadas
+
+Se creó UserPreferences para leer y guardar el nombre del usuario de manera asíncrona mediante SharedPreferencesAsync.
+
+Se implementó una pantalla de configuración con un campo de texto y un botón para guardar el nombre.
+
+Se agregó la ruta /settings y un botón de acceso desde la lista de tareas.
+
+Cuando no existe un nombre guardado, la aplicación utiliza el valor predeterminado Estudiante.
+
+El nombre se conserva al cerrar completamente la aplicación y volver a abrirla.
+
+Seguridad
+
+El nombre se almacena como una preferencia local no sensible. Este mecanismo no representa una sesión autenticada y no se utiliza para almacenar contraseñas ni tokens de acceso.
+
+Prueba de persistencia
+
+Se comprobó el funcionamiento desde un dispositivo Android:
+
+Se ingresó un nombre en la pantalla de configuración.
+
+Se presionó el botón Guardar.
+
+Se cerró completamente TaskFlow.
+
+Se volvió a abrir la aplicación.
+
+Se verificó que el nombre continuaba almacenado.
+
+Evidencia: dos capturas de pantalla, una antes y otra después de reiniciar la aplicación.
+
+Resultado
+
+TaskFlow permite guardar y recuperar el nombre del usuario mediante almacenamiento local persistente, manteniendo disponibles las funcionalidades anteriores de gestión de tareas. 
