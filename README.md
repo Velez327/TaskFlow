@@ -392,4 +392,43 @@ Evidencia: dos capturas de pantalla, una antes y otra después de reiniciar la a
 
 Resultado
 
-TaskFlow permite guardar y recuperar el nombre del usuario mediante almacenamiento local persistente, manteniendo disponibles las funcionalidades anteriores de gestión de tareas. 
+TaskFlow permite guardar y recuperar el nombre del usuario mediante almacenamiento local persistente, manteniendo disponibles las funcionalidades anteriores de gestión de tareas.
+
+## Codelab 14
+Funcionalidades implementadas
+
+Búsqueda por título: permite encontrar tareas sin distinguir mayúsculas y minúsculas.
+
+Filtro de estado: mediante el interruptor «Solo pendientes», muestra únicamente las tareas que no están completadas.
+
+Filtros combinados: permite utilizar simultáneamente la búsqueda y el filtro de pendientes.
+
+Limpiar filtros: restablece el texto de búsqueda y desactiva el filtro para mostrar todas las tareas cargadas.
+
+Sin resultados: muestra el mensaje «No hay resultados para estos filtros» cuando ninguna tarea cumple las condiciones.
+
+Accesibilidad: incorpora etiquetas descriptivas en los botones de iconos y permite utilizar la interfaz con un tamaño de texto mayor.
+
+Implementación
+
+Se agregaron query, onlyPending y visibleTasks al ViewModel. La lista visible se calcula a partir de las tareas originales, sin eliminarlas ni realizar nuevas consultas a la API al cambiar los filtros.
+
+Se creó el widget TaskSearchControls, utilizando un TextEditingController para conservar el texto durante las reconstrucciones de la interfaz.
+
+Verificaciones
+
+Se ejecutaron satisfactoriamente los comandos:
+
+dart format lib
+
+flutter analyze — Sin errores.
+
+flutter test — 5 pruebas aprobadas.
+
+Evidencias
+
+Capturas de pantalla de TaskFlow con los filtros activos y después de limpiarlos.
+
+Resultado
+
+TaskFlow permite buscar y filtrar tareas de forma dinámica, recuperar la lista completa y mantener las funcionalidades desarrolladas en los codelabs anteriores.
