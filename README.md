@@ -1,7 +1,5 @@
 # taskflow
 
-A new Flutter project.
-
 ## Getting Started
 
 This project is a starting point for a Flutter application.
@@ -55,8 +53,10 @@ exposiciones, lecturas, prácticas e informes semanales.
    - Criterio: después de confirmar la eliminación, la tarea desaparece
      del listado y su id deja de devolver un detalle válido.
 
-Las historias 1 y 2 funcionan con datos locales. Las historias 3, 4 y 5
-se implementarán en sesiones posteriores.
+Las cinco historias de usuario están implementadas.
+La aplicación consulta tareas desde JSONPlaceholder y
+simula las operaciones de creación, edición y eliminación.
+Los cambios no se guardan permanentemente en el servidor.
 
 ### Requisitos funcionales
 
@@ -68,7 +68,7 @@ se implementarán en sesiones posteriores.
 
 ### Modelo de datos
 
-La entidad Task se define en lib/task.dart.
+La entidad Task se define en lib/features/tasks/domain/task.dart.
 
 | Propiedad | Tipo | Regla |
 |---|---|---|
@@ -106,8 +106,9 @@ La entidad Task se define en lib/task.dart.
 | PATCH | /tasks/:id | Modificar parcialmente una tarea |
 | DELETE | /tasks/:id | Eliminar una tarea |
 
-La API se elegirá en una sesión posterior. Actualmente la aplicación
-consulta demoTasks, una lista local.
+La aplicación utiliza JSONPlaceholder como API de práctica.
+Consulta tareas mediante el recurso /todos y simula
+las operaciones POST, PATCH y DELETE.
 
 Ejemplo del objeto JSON esperado al consultar una tarea:
 
@@ -134,8 +135,8 @@ TaskFlow consulta tareas de prueba de JSONPlaceholder mediante Dio.
 - Método HTTP: GET.
 - URL base: https://jsonplaceholder.typicode.com
 - Recurso: /todos
-- Parámetro de consulta: userId=2.
-- URL exacta: https://jsonplaceholder.typicode.com/todos?userId=2
+- Parámetro de consulta: userId=1.
+- URL exacta: https://jsonplaceholder.typicode.com/todos?userId=1
 
 Elegí el usuario 2 para comprobar que cambiar el parámetro modifica
 las tareas obtenidas. Su identificador está definido en la constante
@@ -432,3 +433,131 @@ Capturas de pantalla de TaskFlow con los filtros activos y después de limpiarlo
 Resultado
 
 TaskFlow permite buscar y filtrar tareas de forma dinámica, recuperar la lista completa y mantener las funcionalidades desarrolladas en los codelabs anteriores.
+
+## Guía del proyecto TaskFlow
+
+### Descripción
+
+TaskFlow es una aplicación móvil desarrollada con Flutter y Dart para consultar y gestionar tareas académicas.
+
+Está orientada a estudiantes que necesitan organizar actividades, revisar detalles, identificar pendientes y realizar operaciones básicas sobre tareas.
+
+### Funcionalidades
+
+- Consultar una lista de tareas desde una API REST.
+- Visualizar los detalles de cada tarea.
+- Crear, editar y eliminar tareas mediante operaciones HTTP simuladas.
+- Marcar tareas como completadas o pendientes.
+- Mostrar estados de carga, error y lista vacía.
+- Buscar tareas por título y filtrar únicamente las pendientes.
+- Limpiar los filtros para recuperar la lista original.
+- Guardar localmente el nombre mostrado mediante `SharedPreferencesAsync`.
+- Mostrar mensajes de error comprensibles y permitir reintentos.
+
+### Requisitos
+
+Para ejecutar TaskFlow se necesita:
+
+- Flutter SDK compatible con el proyecto.
+- Dart SDK compatible con la versión indicada en `pubspec.yaml`.
+- Android SDK y un teléfono Android o emulador configurado.
+- Conexión a internet para consultar JSONPlaceholder.
+
+### Instalación y ejecución
+
+1. Clonar el repositorio:
+
+   `git clone https://github.com/Velez327/TaskFlow.git`
+
+2. Ingresar al directorio:
+
+   `cd TaskFlow`
+
+3. Instalar las dependencias:
+
+   `flutter pub get`
+
+4. Comprobar los dispositivos disponibles:
+
+   `flutter devices`
+
+5. Ejecutar la aplicación:
+
+   `flutter run`
+
+### Arquitectura
+
+TaskFlow utiliza una organización por capas:
+
+**Presentación:** contiene las pantallas de lista, detalle, formulario y los controles de búsqueda. `TasksViewModel` administra el estado y notifica los cambios a la interfaz.
+
+**Dominio:** contiene el modelo `Task`, que representa los datos de una tarea.
+
+**Datos:** contiene el contrato `TaskRepository`, sus implementaciones local y remota y `TaskApiService`, que realiza las solicitudes HTTP mediante Dio.
+
+**Componentes centrales:** incluyen el tema visual, el manejo de errores y las preferencias locales.
+
+### Estructura principal
+
+```text
+lib/
+├── main.dart
+├── app/
+│   └── taskflow_app.dart
+├── core/
+│   ├── app_theme.dart
+│   ├── settings_screen.dart
+│   ├── task_failure.dart
+│   └── user_preferences.dart
+└── features/
+    └── tasks/
+        ├── data/
+        │   ├── local_task_repository.dart
+        │   ├── remote_task_repository.dart
+        │   ├── task_api_service.dart
+        │   └── task_repository.dart
+        ├── domain/
+        │   └── task.dart
+        └── presentation/
+            ├── tasks_view_model.dart
+            ├── task_detail_screen.dart
+            ├── task_form_screen.dart
+            ├── task_list_screen.dart
+            └── task_search_controls.dart
+```
+
+### API y limitaciones
+
+TaskFlow utiliza JSONPlaceholder como API REST de práctica.
+
+URL base: `https://jsonplaceholder.typicode.com`
+
+Recurso principal: `/todos`
+
+Las consultas permiten obtener tareas de prueba. JSONPlaceholder simula las operaciones POST, PATCH y DELETE, pero **no guarda permanentemente los cambios**.
+
+Las modificaciones se reflejan temporalmente en la aplicación y pueden perderse al actualizar los datos desde la API.
+
+Los campos `description` y `priority` no están presentes en las tareas originales de JSONPlaceholder; TaskFlow utiliza valores predeterminados.
+
+El nombre configurado por el usuario se guarda como una preferencia local. No constituye una sesión autenticada.
+
+### Pruebas y calidad
+
+Para verificar el proyecto, ejecutar desde la raíz:
+
+```shell
+dart format lib test
+flutter analyze
+flutter test
+```
+
+En la revisión del Codelab 15, `flutter analyze` finalizó sin problemas y las cinco pruebas automatizadas terminaron correctamente.
+
+### Evidencias
+
+El trabajo académico incluye capturas de la lista, detalle, formulario, manejo de errores, persistencia del nombre y búsqueda con filtros activos y desactivados.
+
+### Historial de desarrollo
+
+Los apartados anteriores del README documentan los avances realizados desde el Codelab 8 hasta el Codelab 14.
